@@ -1,0 +1,25 @@
+From c386b253614c6b8ad576ca965f79f0caa8f2e3ca Mon Sep 17 00:00:00 2001
+From: xyhhx <xyhhx@tuta.io>
+Date: Mon, 22 Dec 2025 18:41:49 -0500
+Subject: [PATCH] Drop deprecated codecs.open() for open() to remove annoying
+ warnings that are output when using salt on a newer Fedora version in the
+ mgmt VM.
+
+Signed-off-by: xyhhx <xyhhx@tuta.io>
+
+diff --git a/salt/template.py b/salt/template.py
+index 7cdd8ed..e80e754 100644
+--- a/salt/template.py
++++ b/salt/template.py
+@@ -71,7 +71,7 @@ def compile_template(
+             log.debug("Template is an empty file: %s", template)
+             return ret
+ 
+-        with codecs.open(template, encoding=SLS_ENCODING) as ifile:
++        with open(template, encoding=SLS_ENCODING) as ifile:
+             # data input to the first render function in the pipe
+             input_data = ifile.read()
+             if not input_data.strip():
+-- 
+2.52.0
+
